@@ -1,0 +1,42 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- Виртуальные окружения ---
+.venv/
+venv/
+env/
+ENV/
+
+# --- Jupyter ---
+.ipynb_checkpoints/
+*.nbconvert.ipynb
+
+# --- Секреты и локальные настройки ---
+.env
+.env.*
+*.local
+
+# --- ОС и редакторы ---
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# --- Логи и временные файлы ---
+*.log
+*.tmp
+*.bak
+_scratch/
+_dump*
+_letter.txt
+_assess.txt
+
+# --- Исходные материалы курса (не часть репозитория) ---
+/Informatsionnoe_pismo_studentam_ZFO.pdf
+/ПКТб-23-1*/

@@ -1,0 +1,251 @@
+{
+  "meta": {
+    "student": "Шарапов Дмитрий Анатольевич",
+    "group": "АСОиУБз-23-2 (ЗФО)",
+    "discipline": "Машинное обучение (продвинутый уровень)",
+    "module": "module-1-titanic",
+    "date": "2026-12-08",
+    "academic_year": "2026/2027",
+    "seed": 42,
+    "split": "80/20, stratify=Survived",
+    "n_train": 712,
+    "n_valid": 179,
+    "primary_metric": "ROC-AUC",
+    "selected_model": "logistic_regression"
+  },
+  "models": {
+    "logistic_regression": {
+      "accuracy": 0.8379888268156425,
+      "precision": 0.8225806451612904,
+      "recall": 0.7391304347826086,
+      "f1": 0.7786259541984732,
+      "roc_auc": 0.8715415019762847,
+      "brier": 0.1267526214837341,
+      "confusion_matrix": [
+        [
+          99,
+          11
+        ],
+        [
+          18,
+          51
+        ]
+      ],
+      "threshold": 0.5,
+      "cv_roc_auc_mean": 0.8793992432158577,
+      "cv_roc_auc_std": 0.018934989008071227,
+      "params": {
+        "C": 2.0,
+        "class_weight": null,
+        "dual": false,
+        "fit_intercept": true,
+        "intercept_scaling": 1,
+        "l1_ratio": 0.0,
+        "max_iter": 2000,
+        "n_jobs": null,
+        "penalty": "deprecated",
+        "random_state": 42,
+        "solver": "lbfgs",
+        "tol": 0.0001,
+        "verbose": 0,
+        "warm_start": false
+      }
+    },
+    "decision_tree": {
+      "accuracy": 0.8156424581005587,
+      "precision": 0.78125,
+      "recall": 0.7246376811594203,
+      "f1": 0.7518796992481203,
+      "roc_auc": 0.8375494071146246,
+      "brier": 0.14853754433360444,
+      "confusion_matrix": [
+        [
+          96,
+          14
+        ],
+        [
+          19,
+          50
+        ]
+      ],
+      "threshold": 0.5,
+      "cv_roc_auc_mean": 0.8704071013161923,
+      "cv_roc_auc_std": 0.01617762029906417,
+      "params": {
+        "ccp_alpha": 0.0,
+        "class_weight": null,
+        "criterion": "gini",
+        "max_depth": 5,
+        "max_features": null,
+        "max_leaf_nodes": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 4,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "random_state": 42,
+        "splitter": "best"
+      }
+    },
+    "extra_trees": {
+      "accuracy": 0.7932960893854749,
+      "precision": 0.7758620689655172,
+      "recall": 0.6521739130434783,
+      "f1": 0.7086614173228346,
+      "roc_auc": 0.8587615283267458,
+      "brier": 0.13909797849893407,
+      "confusion_matrix": [
+        [
+          97,
+          13
+        ],
+        [
+          24,
+          45
+        ]
+      ],
+      "threshold": 0.5,
+      "cv_roc_auc_mean": 0.88155639466768,
+      "cv_roc_auc_std": 0.029562319197553488,
+      "params": {
+        "bootstrap": false,
+        "ccp_alpha": 0.0,
+        "class_weight": null,
+        "criterion": "gini",
+        "max_depth": null,
+        "max_features": "sqrt",
+        "max_leaf_nodes": null,
+        "max_samples": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 2,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "n_estimators": 400,
+        "n_jobs": 1,
+        "oob_score": false,
+        "random_state": 42,
+        "verbose": 0,
+        "warm_start": false
+      }
+    },
+    "gradient_boosting": {
+      "accuracy": 0.8100558659217877,
+      "precision": 0.7966101694915254,
+      "recall": 0.6811594202898551,
+      "f1": 0.734375,
+      "roc_auc": 0.8481554677206853,
+      "brier": 0.1431652312934144,
+      "confusion_matrix": [
+        [
+          98,
+          12
+        ],
+        [
+          22,
+          47
+        ]
+      ],
+      "threshold": 0.5,
+      "cv_roc_auc_mean": 0.8972959743727769,
+      "cv_roc_auc_std": 0.02074778066118859,
+      "params": {
+        "ccp_alpha": 0.0,
+        "criterion": "deprecated",
+        "init": null,
+        "learning_rate": 0.05,
+        "loss": "log_loss",
+        "max_depth": 3,
+        "max_features": null,
+        "max_leaf_nodes": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "n_estimators": 200,
+        "n_iter_no_change": null,
+        "random_state": 42,
+        "subsample": 0.9,
+        "tol": 0.0001,
+        "validation_fraction": 0.1,
+        "verbose": 0,
+        "warm_start": false
+      }
+    },
+    "soft_voting": {
+      "accuracy": 0.8379888268156425,
+      "precision": 0.8333333333333334,
+      "recall": 0.7246376811594203,
+      "f1": 0.7751937984496124,
+      "roc_auc": 0.8674571805006589,
+      "brier": 0.1293885883636612,
+      "confusion_matrix": [
+        [
+          100,
+          10
+        ],
+        [
+          19,
+          50
+        ]
+      ],
+      "threshold": 0.5,
+      "cv_roc_auc_mean": 0.8896624816609144,
+      "cv_roc_auc_std": 0.020438376173468338,
+      "params": {
+        "weights": [
+          2,
+          1,
+          1
+        ],
+        "estimators": [
+          "lr",
+          "et",
+          "gb"
+        ]
+      }
+    }
+  },
+  "threshold": {
+    "default": 0.5,
+    "tuned_youden_oof": 0.4188603888401938,
+    "tuned_metrics_on_valid": {
+      "threshold": 0.4188603888401938,
+      "accuracy": 0.8379888268156425,
+      "precision": 0.7941176470588235,
+      "recall": 0.782608695652174,
+      "f1": 0.7883211678832117,
+      "confusion_matrix": [
+        [
+          96,
+          14
+        ],
+        [
+          15,
+          54
+        ]
+      ]
+    }
+  },
+  "roc_auc_ci_95": {
+    "logistic_regression": [
+      0.8074445303978756,
+      0.8737531293869323,
+      0.9273725633790418
+    ],
+    "decision_tree": [
+      0.7674168547416912,
+      0.839494851994852,
+      0.8991667075671312
+    ]
+  },
+  "training_time_sec": {
+    "logistic_regression_refit": 0.011970799998380244,
+    "logistic_regression_search": 0.5521159000345506,
+    "decision_tree_refit": 0.0024825999862514436,
+    "decision_tree_search": 0.4706185000250116,
+    "extra_trees": 0.4450664999894798,
+    "gradient_boosting": 0.24189139995723963,
+    "soft_voting": 0.693709300016053
+  }
+}

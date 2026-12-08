@@ -1,0 +1,58 @@
+{
+  "age_median": {
+    "1|female": 35.0,
+    "1|male": 40.0,
+    "2|female": 29.0,
+    "2|male": 30.0,
+    "3|female": 21.5,
+    "3|male": 26.0
+  },
+  "embarked_mode": "S",
+  "fare_median": 14.4542,
+  "age_bins": [
+    0,
+    12,
+    18,
+    35,
+    60,
+    100
+  ],
+  "age_labels": [
+    "Ребёнок",
+    "Подросток",
+    "Молодой",
+    "Взрослый",
+    "Пожилой"
+  ],
+  "title_categories": [
+    "Master",
+    "Miss",
+    "Mr",
+    "Mrs",
+    "Rare"
+  ],
+  "sex_map": {
+    "female": 1,
+    "male": 0
+  },
+  "feature_cols": [
+    "Pclass",
+    "Sex_Encoded",
+    "Age",
+    "SibSp",
+    "Parch",
+    "Fare_Log",
+    "Family_Size",
+    "Is_Alone",
+    "Has_Cabin",
+    "Pclass_Sex",
+    "Embarked_Q",
+    "Embarked_S",
+    "Title_Master",
+    "Title_Miss",
+    "Title_Mr",
+    "Title_Mrs",
+    "Title_Rare"
+  ],
+  "n_train": 712
+}
