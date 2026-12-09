@@ -40,3 +40,6 @@ _assess.txt
 # --- Исходные материалы курса (не часть репозитория) ---
 /Informatsionnoe_pismo_studentam_ZFO.pdf
 /ПКТб-23-1*/
+
+# --- Локальные логи сессий ---
+/session.jsonl

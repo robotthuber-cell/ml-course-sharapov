@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-09",
+  "python": "3.11.9",
+  "pandas": "3.1.2",
+  "numpy": "2.4.6",
+  "scikit_learn": "1.9.1",
+  "matplotlib": "3.11.2",
+  "seaborn": "0.13.2",
+  "seed": 42,
+  "train_sha256": "c88afba3c27711faabac7844a6f3232d0effd4fbcb83fbe2bca542cd95b4f777",
+  "test_sha256": "7a5d8a55cba280f3fc27d3935edbe006a7a06521baf5740c078274a885e7c623"
+}

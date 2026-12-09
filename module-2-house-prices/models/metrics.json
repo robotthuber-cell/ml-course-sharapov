@@ -1,0 +1,138 @@
+{
+  "meta": {
+    "student": "Шарапов Дмитрий Анатольевич",
+    "group": "АСОиУБз-23-2 (ЗФО)",
+    "discipline": "Машинное обучение (продвинутый уровень)",
+    "module": "module-2-house-prices",
+    "date": "2026-12-09",
+    "academic_year": "2026/2027",
+    "seed": 42,
+    "split": "80/20, random_state=42",
+    "n_train_raw": 1460,
+    "n_after_outliers": 1458,
+    "n_train": 1166,
+    "n_valid": 292,
+    "n_features": 251,
+    "target_transform": "log1p",
+    "primary_metric": "R2_log",
+    "selected_model": "Lasso"
+  },
+  "models": {
+    "linear_regression": {
+      "rmse_log": 0.13316891748748783,
+      "mae_log": 0.09199903581203694,
+      "r2_log": 0.8948015564289985,
+      "rmse_real": 22514.608633358548,
+      "mae_real": 15673.949010800054,
+      "r2_real": 0.9082308794366302,
+      "mean_residual": 293.4152736628293,
+      "std_residual": 22551.345061036372,
+      "cv_rmse_log": 0.12643196551162264
+    },
+    "ridge": {
+      "rmse_log": 0.12389192416693945,
+      "mae_log": 0.08725120461657221,
+      "r2_log": 0.9089479828350626,
+      "rmse_real": 21511.89155542209,
+      "mae_real": 15121.33724957849,
+      "r2_real": 0.9162229689726629,
+      "mean_residual": 68.74393610934328,
+      "std_residual": 21548.711839776897,
+      "cv_rmse_log": 0.11442776494785889
+    },
+    "lasso": {
+      "rmse_log": 0.11321022150997397,
+      "mae_log": 0.08003453581279724,
+      "r2_log": 0.9239717742095339,
+      "rmse_real": 19528.082848128255,
+      "mae_real": 13774.840334933366,
+      "r2_real": 0.9309621936458161,
+      "mean_residual": 674.947902324636,
+      "std_residual": 19549.919871812002,
+      "cv_rmse_log": 0.1122792429213237
+    },
+    "elasticnet": {
+      "rmse_log": 0.11403103421616596,
+      "mae_log": 0.0809227678236774,
+      "r2_log": 0.9228653164807816,
+      "rmse_real": 19432.956489077435,
+      "mae_real": 13909.950642128262,
+      "r2_real": 0.931633157575877,
+      "mean_residual": 910.4659737545171,
+      "std_residual": 19444.94104546846,
+      "cv_rmse_log": 0.11168375154347061
+    },
+    "gradient_boosting": {
+      "rmse_log": 0.1175844614155379,
+      "mae_log": 0.08173497348512156,
+      "r2_log": 0.9179830822743967,
+      "rmse_real": 19516.50952702163,
+      "mae_real": 14119.245504632967,
+      "r2_real": 0.9310439999290946,
+      "mean_residual": -550.4251475100933,
+      "std_residual": 19542.237582562168,
+      "cv_rmse_log": 0.11769118609807652
+    },
+    "random_forest": {
+      "rmse_log": 0.13286642490691253,
+      "mae_log": 0.08825548738043376,
+      "r2_log": 0.8952789291942126,
+      "rmse_real": 21981.936639513293,
+      "mae_real": 15109.106786192284,
+      "r2_real": 0.912521834067769,
+      "mean_residual": 114.09749997614183,
+      "std_residual": 22019.37727502523,
+      "cv_rmse_log": 0.12795054736112355
+    },
+    "stacking": {
+      "rmse_log": 0.11294673063356364,
+      "mae_log": 0.07820158786230942,
+      "r2_log": 0.9243252658111965,
+      "rmse_real": 19026.80526770332,
+      "mae_real": 13402.885754404935,
+      "r2_real": 0.9344610450145076,
+      "mean_residual": 73.80554199453364,
+      "std_residual": 19059.32594189883,
+      "cv_rmse_log": null
+    }
+  },
+  "params": {
+    "ridge_alpha": 300.0,
+    "lasso_alpha": 0.003,
+    "elasticnet_alpha": 0.01,
+    "elasticnet_l1_ratio": 0.5,
+    "stacking": {
+      "base": [
+        "Ridge(30)",
+        "Lasso(0.003)",
+        "GradientBoosting"
+      ],
+      "meta": "Ridge(1.0)",
+      "cv": 5
+    }
+  },
+  "lasso": {
+    "n_features_total": 251,
+    "n_features_selected": 98,
+    "n_features_dropped": 153,
+    "n_features_total_after_one_hot": 251
+  },
+  "training_time_sec": {
+    "linear_regression": 0.037820100000317325,
+    "ridge": 0.006566899999597808,
+    "lasso": 0.01838529999986349,
+    "elasticnet": 0.012401800000588992,
+    "gradient_boosting": 3.1399170000004233,
+    "random_forest": 4.3931797000004735,
+    "stacking": 16.20934330000091,
+    "ridge_search": 0.8734889999996085,
+    "lasso_search": 2.7159083999995346,
+    "elasticnet_search": 4.688327200001368
+  },
+  "residuals_lasso": {
+    "mean": 674.947902324636,
+    "std": 19549.919871812002,
+    "median": 749.1043099186863,
+    "skew": -0.2646932861377568
+  }
+}
