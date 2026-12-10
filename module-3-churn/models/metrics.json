@@ -1,0 +1,150 @@
+{
+  "meta": {
+    "student": "Шарапов Дмитрий Анатольевич",
+    "group": "АСОиУБз-23-2 (ЗФО)",
+    "discipline": "Машинное обучение (продвинутый уровень)",
+    "module": "module-3-churn",
+    "date": "2026-12-10",
+    "academic_year": "2026/2027",
+    "seed": 42,
+    "split": "80/20, stratify=Churn",
+    "n_train": 5634,
+    "n_test": 1409,
+    "n_features": 26,
+    "primary_metric": "ROC-AUC",
+    "selected_model": "LightGBM Optuna"
+  },
+  "models": {
+    "random_forest": {
+      "accuracy": 0.765791341376863,
+      "precision": 0.54296875,
+      "recall": 0.7433155080213903,
+      "f1": 0.6275395033860045,
+      "roc_auc": 0.8386395928595417,
+      "confusion_matrix": [
+        [
+          801,
+          234
+        ],
+        [
+          96,
+          278
+        ]
+      ],
+      "cv_roc_auc": 0.8409833365735082
+    },
+    "xgboost": {
+      "accuracy": 0.7615330021291696,
+      "precision": 0.5365384615384615,
+      "recall": 0.7459893048128342,
+      "f1": 0.6241610738255033,
+      "roc_auc": 0.8430830039525692,
+      "confusion_matrix": [
+        [
+          794,
+          241
+        ],
+        [
+          95,
+          279
+        ]
+      ],
+      "cv_roc_auc": 0.8380759122439942
+    },
+    "lightgbm": {
+      "accuracy": 0.7608232789212207,
+      "precision": 0.535645472061657,
+      "recall": 0.7433155080213903,
+      "f1": 0.6226203807390818,
+      "roc_auc": 0.8349298612725722,
+      "confusion_matrix": [
+        [
+          794,
+          241
+        ],
+        [
+          96,
+          278
+        ]
+      ],
+      "cv_roc_auc": 0.8340097942951082
+    },
+    "catboost": {
+      "accuracy": 0.752306600425834,
+      "precision": 0.5230202578268877,
+      "recall": 0.7593582887700535,
+      "f1": 0.6194111232279171,
+      "roc_auc": 0.8370404815417603,
+      "confusion_matrix": [
+        [
+          776,
+          259
+        ],
+        [
+          90,
+          284
+        ]
+      ],
+      "cv_roc_auc": 0.842752429002809
+    },
+    "stacking": {
+      "accuracy": 0.752306600425834,
+      "precision": 0.5225225225225225,
+      "recall": 0.7754010695187166,
+      "f1": 0.6243272335844995,
+      "roc_auc": 0.840553876359503,
+      "confusion_matrix": [
+        [
+          770,
+          265
+        ],
+        [
+          84,
+          290
+        ]
+      ],
+      "cv_roc_auc": null
+    }
+  },
+  "optuna": {
+    "n_trials": 60,
+    "best_cv_roc_auc": 0.8487687931844619,
+    "best_params": {
+      "n_estimators": 450,
+      "num_leaves": 84,
+      "max_depth": 3,
+      "learning_rate": 0.014196427177568595,
+      "subsample": 0.8825160330072934,
+      "colsample_bytree": 0.47618978839996384,
+      "min_child_samples": 75,
+      "reg_alpha": 0.8386928800260091,
+      "reg_lambda": 10.728789776324584
+    },
+    "best_holdout": {
+      "accuracy": 0.7444996451383961,
+      "precision": 0.5119453924914675,
+      "recall": 0.8021390374331551,
+      "f1": 0.625,
+      "roc_auc": 0.8478080033067246,
+      "confusion_matrix": [
+        [
+          749,
+          286
+        ],
+        [
+          74,
+          300
+        ]
+      ]
+    }
+  },
+  "training_time_sec": {
+    "random_forest": 1.6653816000034567,
+    "xgboost": 0.3383702999999514,
+    "lightgbm": 0.2346092000079807,
+    "catboost": 1.4918699999980163,
+    "stacking": 19.55301619999227,
+    "optuna_search": 90.84490500000538,
+    "optuna_refit": 0.3741491999971913
+  }
+}

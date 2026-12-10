@@ -43,3 +43,6 @@ _assess.txt
 
 # --- Локальные логи сессий ---
 /session.jsonl
+
+# --- CatBoost ---
+catboost_info/

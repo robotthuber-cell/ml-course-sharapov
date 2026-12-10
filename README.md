@@ -11,7 +11,7 @@
 |---:|---|---|---|---|---|
 | 1 | [`module-1-titanic`](./module-1-titanic/) | EDA + бинарная классификация | закрыт | 2026-12-08 | ROC-AUC = 0.8715 |
 | 2 | [`module-2-house-prices`](./module-2-house-prices/) | предобработка + регрессия | закрыт | 2026-12-09 | R² = 0.9240 |
-| 3 | `module-3-churn` | ансамблевые методы | план | — | — |
+| 3 | [`module-3-churn`](./module-3-churn/) | ансамблевые методы | закрыт | 2026-12-10 | ROC-AUC = 0.8478 |
 
 ## Модуль 1 · коротко
 
@@ -44,6 +44,23 @@
 | Ноутбук | [`module-2-house-prices/notebook.ipynb`](./module-2-house-prices/notebook.ipynb) |
 | Паспорт модуля | [`module-2-house-prices/README.md`](./module-2-house-prices/README.md) |
 
+## Модуль 3 · коротко
+
+| Параметр | Значение |
+|---|---|
+| Задача | предсказать отток клиента `Churn` (0/1) |
+| Датасет | Telco Customer Churn — 7043 клиента |
+| Основная метрика | ROC-AUC (классы 73.46% / 26.54%) |
+| Финальная модель | LightGBM Optuna, `max_depth=3`, `reg_lambda=10.73` |
+| ROC-AUC на holdout | **0.8478** |
+| F1 / Recall / Precision | 0.6250 / 0.8021 / 0.5119 |
+| Лучший baseline | XGBoost, ROC-AUC 0.8431 |
+| Лучшая модель по CV | CatBoost, 0.8428 ± 0.0098 |
+| Optuna | 60 trials, +0.0129 ROC-AUC к baseline LightGBM |
+| SHAP | `Contract`, `OnlineSecurity`, `ChargeGap`, `MonthlyCharges` |
+| Ноутбук | [`module-3-churn/notebook.ipynb`](./module-3-churn/notebook.ipynb) |
+| Паспорт модуля | [`module-3-churn/README.md`](./module-3-churn/README.md) |
+
 Подробности, графики, матрицы ошибок, коэффициенты и разбор ошибок —
 в ноутбуках и паспортах модулей. Все числа воспроизводятся при
 `random_state=42` и фиксированном разбиении 80/20.
@@ -57,19 +74,27 @@ ml-course-sharapov/
 ├── module-1-titanic/
 │   ├── README.md
 │   ├── notebook.ipynb          # 14 разделов, все outputs выполнены
-│   ├── predict.py              # CLI-инференс
+│   ├── predict.py
 │   ├── requirements.txt
 │   ├── data/                   # train/test/submission + паспорт датасета
 │   ├── models/                 # .pkl, feature_cols.json, metrics.json, model_card.md
 │   └── examples/               # 9 графиков EDA и оценки
-└── module-2-house-prices/
+├── module-2-house-prices/
+│   ├── README.md
+│   ├── notebook.ipynb          # 14 разделов, все outputs выполнены
+│   ├── predict.py
+│   ├── requirements.txt
+│   ├── data/                   # train/test/submission + паспорт датасета
+│   ├── models/                 # 4 обязательные + 3 бонусные модели, метаданные
+│   └── examples/               # 10 графиков EDA, остатков и интерпретации
+└── module-3-churn/
     ├── README.md
     ├── notebook.ipynb          # 14 разделов, все outputs выполнены
-    ├── predict.py              # CLI-инференс
+    ├── predict.py
     ├── requirements.txt
-    ├── data/                   # train/test/submission + паспорт датасета
-    ├── models/                 # 4 обязательные + 3 бонусные модели, метаданные
-    └── examples/               # 10 графиков EDA, остатков и интерпретации
+    ├── data/                   # датасет, churn_info.md, churn_scores.csv
+    ├── models/                 # 5 моделей + Stacking, энкодеры, метаданные
+    └── examples/               # 11 графиков EDA, Optuna и SHAP
 ```
 
 ## Воспроизведение
@@ -90,6 +115,16 @@ cd ..
 
 # Модуль 2
 cd module-2-house-prices
+python -m venv .venv
+# Windows: .venv\Scripts\activate
+# Linux/macOS: source .venv/bin/activate
+pip install -r requirements.txt
+python -m nbconvert --to notebook --execute --inplace notebook.ipynb
+python predict.py --demo
+cd ..
+
+# Модуль 3
+cd module-3-churn
 python -m venv .venv
 # Windows: .venv\Scripts\activate
 # Linux/macOS: source .venv/bin/activate
